@@ -78,3 +78,29 @@ public class Sample
 - **Private Fields**: camelCase with an underscore prefix (`_value`).
 - **Local Variables / Parameters**: camelCase.
 - **Constants**: UPPER_SNAKE_CASE.
+
+---
+
+## 6. Method Design & Single Level of Abstraction (SLAP)
+- **Single Level of Abstraction**: Keep all statements within a method at the same level of abstraction. Do not mix high-level orchestration (*what* the flow does) with low-level implementation details (*how* a step is computed, formatted, or mapped) in the same block.
+- **Use Cases & Domain Methods**: Public entry points (such as `Handle` in Application handlers or rich Domain entity methods) should read as a clear step-by-step narrative, delegating complex calculations, data transformations, or multi-step validations to well-named private helper methods.
+- **Early Returns**: Prefer guard clauses and early returns over deeply nested `if` blocks to keep control flow flat.
+- **Pragmatism**: Only extract a helper method when it improves readability or separates distinct abstraction levels; avoid over-fragmenting trivial 1–2 line expressions used once with no semantic gain.
+
+### Example:
+```csharp
+public async Task<Result<OrderDto>> Handle(CreateOrderCommand command, CancellationToken ct)
+{
+    if (!command.Items.Any())
+    {
+        return Result.Failure<OrderDto>(OrderErrors.Empty);
+    }
+
+    Order order = BuildOrder(command);
+    await _orderRepository.AddAsync(order, ct);
+    await _unitOfWork.SaveChangesAsync(ct);
+
+    return Result.Success(MapToDto(order));
+}
+```
+
