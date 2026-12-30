@@ -1,7 +1,11 @@
 # Galvao Engineering Harness & Architecture Invariants
 
 Estas diretrizes aplicam-se a toda alteração no repositório `galvao` (em especial ao backend `.NET 10`).
-Regras detalhadas complementares estão em `.gemini/rules/` e playbooks em `.gemini/skills/`.
+Regras detalhadas complementares estão em `.agents/rules/`, playbooks em `.agents/skills/` e templates em `.agents/templates/`:
+- **Backend (.NET 10)**: `.agents/skills/00-scaffold-feature-playbook/SKILL.md`, `.agents/rules/01` a `09`, `12` (Hangfire).
+- **Testes & Qualidade**: `.agents/rules/10-testing.md`, `.agents/skills/07-create-unit-test/SKILL.md`, `.agents/skills/architecture-reviewer/SKILL.md`, `.agents/skills/harness-audit/SKILL.md`.
+- **Frontend (Angular + Tailwind v4)**: `.agents/rules/11-tailwind-v4-styling.md`, `.agents/skills/09-angular-frontend-framework-definitions/SKILL.md`, `.agents/skills/10-angular-feature-scaffolding/SKILL.md`.
+- **Documentação (OKF)**: `.agents/rules/13-open-knowledge-format.md`, `.agents/skills/12-manage-okf-documentation/SKILL.md`.
 
 ## 1. Orientar não basta — Fiscalize
 - Restrições críticas de arquitetura e estilo são fiscalizadas por travas executáveis:
@@ -31,4 +35,4 @@ Siga o fluxo vertical completo de `Articles` como referência canônica:
 ## 5. Engineering Definition of Done (DoD)
 1. `dotnet build Galvao.slnx` sem novos warnings arquiteturais ou erros de analisadores.
 2. `dotnet test Galvao.slnx` passando 100% (unitários + testes de arquitetura).
-3. Revisão independente de arquitetura para mudanças não triviais.
+3. Revisão independente via `.agents/skills/architecture-reviewer/SKILL.md` (em subagente/contexto separado) para mudanças não triviais; auditoria periódica via `.agents/skills/harness-audit/SKILL.md`.
