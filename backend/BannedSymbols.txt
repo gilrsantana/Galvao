@@ -1,2 +1,6 @@
 T:Microsoft.EntityFrameworkCore.DbContext;Use repository abstractions from Galvao.Application instead of DbContext. See AGENTS.md.
 T:Galvao.Infrastructure.Persistence.GalvaoDbContext;Use repository abstractions from Galvao.Application instead of GalvaoDbContext. See AGENTS.md.
+T:System.Net.Http.HttpClient;External HTTP clients belong in Galvao.Infrastructure. See AGENTS.md.
+T:System.IO.Compression.ZipArchive;Archive/file stream processing belongs in Galvao.Infrastructure. See AGENTS.md.
+T:System.IO.File;Direct file system I/O belongs in Galvao.Infrastructure. See AGENTS.md.
+T:System.IO.Directory;Direct directory I/O belongs in Galvao.Infrastructure. See AGENTS.md.
