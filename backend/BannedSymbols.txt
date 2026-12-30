@@ -1,0 +1,2 @@
+T:Microsoft.EntityFrameworkCore.DbContext;Use repository abstractions from Galvao.Application instead of DbContext. See AGENTS.md.
+T:Galvao.Infrastructure.Persistence.GalvaoDbContext;Use repository abstractions from Galvao.Application instead of GalvaoDbContext. See AGENTS.md.

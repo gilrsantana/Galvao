@@ -26,7 +26,9 @@ public static class DependencyInjection
             // Identity Core Services
             .AddIdentityCore<Account>()
             .AddRoles<Role>()
+#pragma warning disable RS0030 // Composition Root requires GalvaoDbContext for Identity EF stores
             .AddEntityFrameworkStores<GalvaoDbContext>()
+#pragma warning restore RS0030
             .AddDefaultTokenProviders();
 
         // JWT Settings & Authentication
